@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>八字基础学习资料库</title>
+<style>
+:root{--paper:#f9f7f1;--ink:#262721;--sub:#565a4d;--surface:#f1efe6;--line:#d8d6c8;--link:#245747;--accent:#9a482e;--mark:#f5e5b8;--body:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;--ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#1f2320;--ink:#eeede4;--sub:#c6c9b9;--surface:#292f2a;--line:#464f46;--link:#a2d5bb;--accent:#e9a98c;--mark:#55472a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 var(--body);overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,input:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--paper);padding:.3rem 1rem;z-index:4}
+.skip:focus{top:.4rem}
+.shell{display:grid;grid-template-columns:17.5rem minmax(0,1fr);max-width:94rem;margin:auto;align-items:start}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--surface);padding:1.65rem 1.25rem 2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:14px/1.55 var(--ui)}
+.brand{display:inline-block;font-weight:700;font-size:1.05rem;text-decoration:none;margin-bottom:1.1rem}
+.search label{display:block;font-size:.82rem;margin-bottom:.28rem;color:var(--sub)}
+input{width:100%;padding:.62rem .66rem;border:1px solid var(--line);border-radius:.25rem;font:inherit;background:var(--paper);color:var(--ink)}
+#status{font-size:.81rem;color:var(--sub);min-height:1.4em;margin:.4rem 0}
+#results{max-height:40vh;overflow:auto;padding-left:1.3em;margin:.25rem 0 1rem}
+#results li{margin:.3rem 0}
+#contents summary{cursor:pointer;color:var(--sub);font-weight:700;padding:.3rem 0}
+.nav-group{margin:.66rem 0}
+.nav-group>a{font-weight:700}
+.nav-group a{text-decoration:none;display:block;padding:.16rem .3rem;border-radius:.18rem}
+.nav-group a:hover,.nav-group a[aria-current="location"]{background:var(--mark)}
+nav ul{padding:0 0 0 .65rem;margin:.2rem 0 .35rem .25rem;border-left:1px solid var(--line);list-style:none}
+main{width:100%;max-width:59rem;margin-inline:auto;padding:3rem clamp(1.25rem,4.5vw,4.5rem) 5rem;min-width:0}
+h1,h2,h3{line-height:1.4;scroll-margin-top:1rem}
+h1{font-size:clamp(2.15rem,6vw,3.75rem);letter-spacing:.04em;margin:.05em 0 .48em}
+h2{margin:2.5rem 0 1.05rem;padding:.25em 0 .4em;border-bottom:1px solid var(--line);font-size:1.65rem;letter-spacing:.035em}
+h3{margin:1.7rem 0 .35rem;font-size:1.22rem}
+:target{background:var(--mark)}
+p{margin:.5rem 0 1rem}
+.permalink{font-weight:400;text-decoration:none;font-size:.93rem;color:var(--accent);margin-left:.2em}
+.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:.28rem;margin:1rem 0 1.3rem}
+table{border-collapse:collapse;width:100%;min-width:18rem;font-size:.91em;line-height:1.65}
+th,td{text-align:left;padding:.65rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface);font-size:.94em;font-family:var(--ui)}
+tbody th{font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+blockquote{border-left:3px solid var(--accent);margin:1.2rem 0;padding:.4rem .9rem;background:var(--surface)}
+blockquote p{margin:0}
+main li{padding-left:.2em;margin:.35em 0}
+.source-note{font:13px/1.6 var(--ui);color:var(--sub);border-left:2px solid var(--line);padding-left:.65rem;margin:1.3rem 0}
+footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.2rem}
+@media(max-width:760px){.shell{display:block}aside{position:static;max-height:none;border-right:0;padding:.95rem 1.2rem}.brand{margin-bottom:.7rem}main{padding-top:1.9rem}h2{font-size:1.45rem}th,td{padding:.48rem .6rem}nav{max-height:52vh;overflow:auto}}
+@media print{aside,.skip,footer,.permalink{display:none}.shell{display:block}main{padding:0;max-width:none}body{background:white;color:#111;font-size:11pt}:root{--line:#aaa;--surface:#eee;--link:#222;--mark:#fff}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">跳到正文</a>
+<div class="shell">
+<aside aria-label="资料库导航">
+<a class="brand" href="#top">八字基础学习资料库</a>
+<form class="search" role="search" id="search-form">
+<label for="query">搜索术语与正文</label>
+<input type="search" id="query" autocomplete="off" placeholder="例如：丙火、月令、通根" aria-controls="results">
+</form>
+<p id="status" aria-live="polite"></p>
+<ol id="results" hidden></ol>
+<details id="contents" open><summary>主题目录</summary>
+<nav aria-label="主题目录">
+<div class="nav-group"><a href="#入门导读">入门导读</a><ul><li><a href="#第一次怎么读">第一次怎么读</a></li><li><a href="#四柱与日主">四柱与日主</a></li><li><a href="#命理体系与学习方法">命理体系与学习方法</a></li></ul></div>
+<div class="nav-group"><a href="#阴阳五行">阴阳五行</a><ul><li><a href="#阴阳与五行">阴阳与五行</a></li><li><a href="#五行生克与托义相生">五行生克与托义相生</a></li><li><a href="#制化与作用过度">制化与作用过度</a></li></ul></div>
+<div class="nav-group"><a href="#干支和历法">干支和历法</a><ul><li><a href="#天干地支">天干地支</a></li><li><a href="#六十甲子与旬空">六十甲子与旬空</a></li><li><a href="#节气与年月日时">节气与年月日时</a></li></ul></div>
+<div class="nav-group"><a href="#四时月令与五行状态">四时月令与五行状态</a><ul><li><a href="#四时与月令">四时与月令</a></li><li><a href="#旺相休囚死">旺相休囚死</a></li><li><a href="#十二长生">十二长生</a></li><li><a href="#丙火为什么长生于寅">丙火为什么长生于寅</a></li></ul></div>
+<div class="nav-group"><a href="#藏干与四柱术语">藏干与四柱术语</a><ul><li><a href="#藏干与人元">藏干与人元</a></li><li><a href="#藏干和十二长生的关系">藏干和十二长生的关系</a></li><li><a href="#透干与通根">透干与通根</a></li><li><a href="#十神">十神</a></li><li><a href="#宫位与六亲">宫位与六亲</a></li></ul></div>
+<div class="nav-group"><a href="#干支作用与进阶查阅">干支作用与进阶查阅</a><ul><li><a href="#干支作用">干支作用</a></li><li><a href="#大运与限运">大运与限运</a></li><li><a href="#纳音禄马与神煞">纳音禄马与神煞</a></li></ul></div>
+<div class="nav-group"><a href="#查阅与来源">查阅与来源</a><ul><li><a href="#常见相近术语">常见相近术语</a></li><li><a href="#来源说明">来源说明</a></li></ul></div>
+</nav></details>
+<noscript>目录和章节链接可直接使用。也可用浏览器的页面查找。</noscript>
+</aside>
+<main>
+<h1 id="top">八字基础学习资料库</h1>
+<p>这是一份面向零基础读者的传统术数学习资料。它从认字、查表、读术语开始，兼顾随手查阅。四柱排定涉及历法与计时，干支、五行与命理解释属于不同层次。天文事件可以计算和观测。命理传统里的「气」「根」「旺衰」是解释术语，其预测效力需要独立的实证证据。</p>
+<section class="chapter" aria-labelledby="入门导读"><h2 id="入门导读">入门导读</h2>
+<section class="entry" aria-labelledby="第一次怎么读"><h3 id="第一次怎么读">第一次怎么读 <a class="permalink" href="#第一次怎么读" aria-label="链接到第一次怎么读">§</a></h3>
+<ol>
+<li>从<a href="#四柱与日主">四柱与日主</a>开始，认识八个字各占哪个位置。</li>
+<li>学<a href="#阴阳与五行">阴阳与五行</a>和<a href="#天干地支">天干地支</a>，能分清丙、寅分别是什么。</li>
+<li>读<a href="#节气与年月日时">节气与年月日时</a>和<a href="#四时与月令">四时与月令</a>，理解寅月如何划出。</li>
+<li>进入<a href="#藏干与人元">藏干与人元</a>、<a href="#十二长生">十二长生</a>、<a href="#透干与通根">透干与通根</a>，分别回答一支藏什么、一干在某支是什么阶段、一干有没有根。</li>
+<li>学<a href="#十神">十神</a>后，再查<a href="#干支作用">干支作用</a>、<a href="#大运与限运">大运与限运</a>和<a href="#纳音禄马与神煞">纳音禄马与神煞</a>。遇到陌生术语时，可以先返回相应的前置概念。</li>
+</ol>
+<p>本文用单个干、支或关系演示规则。古籍短引保留原意，标点依所引电子本，必要时用简体转写。课件页码集中记在相关主题末尾，供回看。</p>
+</section>
+<section class="entry" aria-labelledby="四柱与日主"><h3 id="四柱与日主">四柱与日主 <a class="permalink" href="#四柱与日主" aria-label="链接到四柱与日主">§</a></h3>
+<p>八字把出生的<strong>年、月、日、时</strong>各记成一组干支。每组有一个天干和一个地支，称为一柱。四柱共八个字，所以叫八字。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">柱</th><th scope="col">上方的字</th><th scope="col">下方的字</th></tr></thead><tbody>
+<tr><th scope="row">年柱</th><td>年干</td><td>年支</td></tr>
+<tr><th scope="row">月柱</th><td>月干</td><td>月支</td></tr>
+<tr><th scope="row">日柱</th><td><strong>日干，又称日主或日元</strong></td><td>日支</td></tr>
+<tr><th scope="row">时柱</th><td>时干</td><td>时支</td></tr>
+</tbody></table></div>
+<p>例如，单看日柱「戊子」，戊在上，是日主。子在下，是日支。日主是推十神的参照点。出生月份通常看<strong>月支</strong>所代表的时段，详见<a href="#四时与月令">四时与月令</a>。</p>
+</section>
+<section class="entry" aria-labelledby="命理体系与学习方法"><h3 id="命理体系与学习方法">命理体系与学习方法 <a class="permalink" href="#命理体系与学习方法" aria-label="链接到命理体系与学习方法">§</a></h3>
+<p>古代已有干支纪时和阴阳五行的配属。汉代《淮南子》可见五行与四时、方位、干支的对应，隋代萧吉《五行大义》汇集多种五行规则。后世命书把这些材料用于四柱解释。早期的一段五行引文，只能直接说明它所记载的配属，后世用法还需另查命书。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">传统读法</th><th scope="col">入手处</th><th scope="col">先认识的词</th></tr></thead><tbody>
+<tr><th scope="row">古法禄命</th><td>年命及纳音、禄、马</td><td>年柱、纳音、干禄、驿马</td></tr>
+<tr><th scope="row">子平格局</th><td>日干与月令的关系</td><td>日主、月令、十神、透干</td></tr>
+<tr><th scope="row">旺衰扶抑</th><td>日主受时令、根和生助的情况</td><td>得令、通根、生助、克泄耗</td></tr>
+<tr><th scope="row">四时调候</th><td>古人以寒暖燥湿理解季节与五行</td><td>四时、调候、四土</td></tr>
+<tr><th scope="row">盲派象法</th><td>从柱位与干支关系取象，方法因传承而异</td><td>宫位、十神、合冲；课件另介绍一种宾主分法</td></tr>
+</tbody></table></div>
+<p>几种读法可能使用同一个词，指向的判断却有差别。例如《子平真诠》的月令用神放在格局语境里阅读，扶抑或调候文献里的「用神」要按各自上下文理解。<a href="https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=27">《子平真诠》影印</a></p>
+<p class="source-note">课程来源备注 · 第一节《命理流派与学习方法》第 2–8 页。</p>
+</section></section>
+<section class="chapter" aria-labelledby="阴阳五行"><h2 id="阴阳五行">阴阳五行</h2>
+<section class="entry" aria-labelledby="阴阳与五行"><h3 id="阴阳与五行">阴阳与五行 <a class="permalink" href="#阴阳与五行" aria-label="链接到阴阳与五行">§</a></h3>
+<p><strong>阴阳是一对相对分类。</strong> 以昼夜为例，亮暗可用来认识对立。有昼夜的对照，才说得清哪个时段相对明亮，这可帮助理解互根。昼长随时令改变，可帮助理解消长。由昼入夜、由夜入昼，可帮助理解转化。课件的「冬至一阳生」是传统表达。现代天文学可以描述北半球许多地区冬至前后昼长的变化，具体昼长取决于纬度与日期。</p>
+<p><strong>五行是传统的五类配属</strong>，名称为木、火、土、金、水。同一名称可用于描述自然形象、时序或干支属性。比如「木」可指甲乙的分类，也可借枝条的伸展帮助理解取象。「取象」就是从某种形态或过程挑出可类比的特征。</p>
+<blockquote><p>水曰润下，火曰炎上，木曰曲直，金曰从革，土爰稼穑。</p></blockquote>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">《洪范》用语</th><th scope="col">白话入门</th><th scope="col">常见时序取象</th></tr></thead><tbody>
+<tr><th scope="row">润下</th><td>润泽及向低处流动</td><td>冬水，闭藏</td></tr>
+<tr><th scope="row">炎上</th><td>火焰向上，可引申为照暖</td><td>夏火，长养</td></tr>
+<tr><th scope="row">曲直</th><td>弯曲与伸直，可借枝条屈伸理解</td><td>春木，生发</td></tr>
+<tr><th scope="row">从革</th><td>随加工改变形态，可借金属成形理解</td><td>秋金，收敛</td></tr>
+<tr><th scope="row">稼穑</th><td>稼是播种，穑是收获，指农作</td><td>土，承载与生育</td></tr>
+</tbody></table></div>
+<p>可以从同一棵果树理解两种取象。枝条抽长是课件用来形容木的例子，修枝裁整是用来形容金的例子。取象聚焦在两个不同过程。<a href="https://ctext.org/shang-shu/great-plan/zhs">《尚书·洪范》</a></p>
+</section>
+<section class="entry" aria-labelledby="五行生克与托义相生"><h3 id="五行生克与托义相生">五行生克与托义相生 <a class="permalink" href="#五行生克与托义相生" aria-label="链接到五行生克与托义相生">§</a></h3>
+<p><strong>相生</strong>在命理语境中指传统定义的资生关系。<strong>相克</strong>指传统定义的制约关系。箭头有方向，读「谁生谁」或「谁克谁」时，先找起点。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">关系</th><th scope="col">顺序</th></tr></thead><tbody>
+<tr><th scope="row">相生</th><td>木 → 火 → 土 → 金 → 水 → 木</td></tr>
+<tr><th scope="row">相克</th><td>木 → 土 → 水 → 火 → 金 → 木</td></tr>
+</tbody></table></div>
+<p>《五行大义》卷二说「五行同时而起，托义相生」。此处「托」可读作借助，「义」是用于解释关系的意义。萧吉一方面说五行皆资阴阳之气而生，另一方面借各行相资、交替用事的意义说明为何称「生」。同一卷并列了《白虎通》和《春秋繁露》对相生的不同解释。可见相生次序相同，古人给出的说明仍可不同。<a href="https://www.shidianguji.com/book/CADAL01025957/chapter/1l3dfs54eqsdl">《五行大义》卷二</a></p>
+<p>以<strong>金生水</strong>为例。课件用秋收、冬藏来理解秋金与冬水的承接，也提到「润泽流津」和熔金的古人取象。现代物理中的金属熔化改变物态，熔融金属和水仍是不同物质。这个区别也适用于「火生土」借燃烧余灰说明生的方向，余灰和土壤的构成分别可由化学和土壤学研究。</p>
+</section>
+<section class="entry" aria-labelledby="制化与作用过度"><h3 id="制化与作用过度">制化与作用过度 <a class="permalink" href="#制化与作用过度" aria-label="链接到制化与作用过度">§</a></h3>
+<p>「制」侧重制约某一方。「化」在具体术语里可指经过中间关系重新理解作用。先读清箭头，才能知道讨论的是谁。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">术语</th><th scope="col">最小示例</th><th scope="col">先问什么</th></tr></thead><tbody>
+<tr><th scope="row">制</th><td>庚金克甲木</td><td>哪一个字发生制约？</td></tr>
+<tr><th scope="row">化</th><td>甲木生丙火，丙火生戊土</td><td>哪一个字把两段相生连起来？</td></tr>
+<tr><th scope="row">受生太过，课件也用「反生」讲这一类</th><td>土多金埋</td><td>传统比喻中，接受生助的金出现了什么问题？</td></tr>
+<tr><th scope="row">泄气太过</th><td>水多金沉</td><td>传统比喻中，输出生助的金出现了什么问题？</td></tr>
+<tr><th scope="row">反克</th><td>金克木，木坚金缺</td><td>原本被克的一方很强，反而使施克的一方受损。</td></tr>
+</tbody></table></div>
+<p>课件还以水多木漂、金多水浊讲受生太过，以木盛水缩、金多土变讲泄气太过。它用土重木折、水多土流、火炎水涸、金多火熄说明反克。区分「金多水浊」与「水多金沉」时，前一句观察水，后一句观察金。这些短语在文献版本中有异文，本文按课件的分类，用来读懂关系，具体判法以后续所读版本为准。</p>
+<p><strong>四土燥湿。</strong> 辰、丑常被取作湿土，未、戌常被取作燥土。课件对「燥土不生金」提出辨析。它比较午月和子月的环境，再用「丁生戊、戊生辛」说明五行关系不能因一个燥湿标签就统一取消。读到此处先区分基本生克表、季节背景和各家判断条件。</p>
+<p class="source-note">课程来源备注 · 第二节《阴阳与五行体性》第 2、4–7 页。第三节《五行生克制化》第 2、4、6–7 张。</p>
+</section></section>
+<section class="chapter" aria-labelledby="干支和历法"><h2 id="干支和历法">干支和历法</h2>
+<section class="entry" aria-labelledby="天干地支"><h3 id="天干地支">天干地支 <a class="permalink" href="#天干地支" aria-label="链接到天干地支">§</a></h3>
+<p>干和支是两套依序循环的符号。先记两列顺序，再记五行与阴阳。阴阳按各自序位交替。比如子是阳支，子所藏的癸是阴干，这两个属性分别由两套表决定。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">五行</th><th scope="col">阳干</th><th scope="col">阴干</th><th scope="col">支的主要五行归属</th></tr></thead><tbody>
+<tr><th scope="row">木</th><td>甲</td><td>乙</td><td>寅、卯</td></tr>
+<tr><th scope="row">火</th><td>丙</td><td>丁</td><td>巳、午</td></tr>
+<tr><th scope="row">土</th><td>戊</td><td>己</td><td>辰、戌、丑、未</td></tr>
+<tr><th scope="row">金</th><td>庚</td><td>辛</td><td>申、酉</td></tr>
+<tr><th scope="row">水</th><td>壬</td><td>癸</td><td>亥、子</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">地支顺序</th><th scope="col">序位阴阳</th><th scope="col">节令与方位的传统配属</th></tr></thead><tbody>
+<tr><th scope="row">子、丑、寅、卯、辰、巳</th><td>阳、阴、阳、阴、阳、阴</td><td>亥子丑冬北，寅卯辰春东，巳入夏南</td></tr>
+<tr><th scope="row">午、未、申、酉、戌、亥</th><td>阳、阴、阳、阴、阳、阴</td><td>巳午未夏南，申酉戌秋西，亥入冬北</td></tr>
+</tbody></table></div>
+<p>方向和时序也可以一起查。寅卯辰为春之一组，其中辰的主要五行归土。<strong>整季分组</strong>与<strong>单个地支的主要五行</strong>用的是不同的判断对象。</p>
+<p>取象可借具体形态记忆。下面是供记忆的一组比喻，同一干也可有其他取象。同五行的阴阳两干，在<a href="#十神">十神</a>和<a href="#十二长生">十二长生</a>里会用到阴阳差别。<a href="https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm">香港天文台·天干和地支</a></p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">五行</th><th scope="col">阳干取象</th><th scope="col">阴干取象</th></tr></thead><tbody>
+<tr><th scope="row">木</th><td>甲，挺立的树干</td><td>乙，屈伸的枝蔓</td></tr>
+<tr><th scope="row">火</th><td>丙，日光</td><td>丁，灯火</td></tr>
+<tr><th scope="row">土</th><td>戊，岗丘</td><td>己，田土</td></tr>
+<tr><th scope="row">金</th><td>庚，待锻的金属</td><td>辛，修磨的饰物</td></tr>
+<tr><th scope="row">水</th><td>壬，江河</td><td>癸，雨露</td></tr>
+</tbody></table></div>
+</section>
+<section class="entry" aria-labelledby="六十甲子与旬空"><h3 id="六十甲子与旬空">六十甲子与旬空 <a class="permalink" href="#六十甲子与旬空" aria-label="链接到六十甲子与旬空">§</a></h3>
+<p>从甲子开始，两列各前进一位，得到乙丑、丙寅，依次配对。十干每 10 步回到原位，十二支每 12 步回到原位。两者一起回到甲子需 60 步，因为 60 是 10 和 12 的最小公倍数。相同序位起步，每次一起挪一步，因此阳干配阳支、阴干配阴支。</p>
+<p>一旬有 10 个干支。甲子旬从甲子排到癸酉，列出十个支后，戌、亥在本旬尚未配上，称甲子旬的「旬空」。照同样方法可推其他五旬。旬空是这套循环里的配属名称，传统命术对它如何参与判断另有条件。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">旬首</th><th scope="col">本旬的十个干支</th><th scope="col">空支</th></tr></thead><tbody>
+<tr><th scope="row">甲子</th><td>甲子 乙丑 丙寅 丁卯 戊辰 己巳 庚午 辛未 壬申 癸酉</td><td>戌亥</td></tr>
+<tr><th scope="row">甲戌</th><td>甲戌 乙亥 丙子 丁丑 戊寅 己卯 庚辰 辛巳 壬午 癸未</td><td>申酉</td></tr>
+<tr><th scope="row">甲申</th><td>甲申 乙酉 丙戌 丁亥 戊子 己丑 庚寅 辛卯 壬辰 癸巳</td><td>午未</td></tr>
+<tr><th scope="row">甲午</th><td>甲午 乙未 丙申 丁酉 戊戌 己亥 庚子 辛丑 壬寅 癸卯</td><td>辰巳</td></tr>
+<tr><th scope="row">甲辰</th><td>甲辰 乙巳 丙午 丁未 戊申 己酉 庚戌 辛亥 壬子 癸丑</td><td>寅卯</td></tr>
+<tr><th scope="row">甲寅</th><td>甲寅 乙卯 丙辰 丁巳 戊午 己未 庚申 辛酉 壬戌 癸亥</td><td>子丑</td></tr>
+</tbody></table></div>
+<p><a href="https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm">香港天文台·六十干支表</a> · <a href="https://www.shidianguji.com/book/CADAL01025957/chapter/1l3dfs54eqsdl">《五行大义》卷二·论配支干</a></p>
+</section>
+<section class="entry" aria-labelledby="节气与年月日时"><h3 id="节气与年月日时">节气与年月日时 <a class="permalink" href="#节气与年月日时" aria-label="链接到节气与年月日时">§</a></h3>
+<p>从地球观察，太阳一年中在天球上走过的视路径称为黄道。沿黄道量位置的角度叫太阳黄经。二十四节气的黄经每隔 15°，例如春分是 0°，立春是 315°。节气是<strong>时刻</strong>。一年中的具体交节时间可查天文历表。<a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm">香港天文台·二十四节气</a> · <a href="https://www.hko.gov.hk/tc/gts/astronomy/Solar_Term.htm">节气日期及时间</a></p>
+<p>下表用子平排月常见的十二「节」作为换月边界。每个月内还经过一个中气。比如在这套排法里，立春交节后进寅月，到惊蛰交节时进卯月。此处的月支用太阳时序划分，农历月从朔日开始，公历月用日历日期划分。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">月支</th><th scope="col">起始的节</th><th scope="col">月内中气</th></tr></thead><tbody>
+<tr><th scope="row">寅</th><td>立春</td><td>雨水</td></tr>
+<tr><th scope="row">卯</th><td>惊蛰</td><td>春分</td></tr>
+<tr><th scope="row">辰</th><td>清明</td><td>谷雨</td></tr>
+<tr><th scope="row">巳</th><td>立夏</td><td>小满</td></tr>
+<tr><th scope="row">午</th><td>芒种</td><td>夏至</td></tr>
+<tr><th scope="row">未</th><td>小暑</td><td>大暑</td></tr>
+<tr><th scope="row">申</th><td>立秋</td><td>处暑</td></tr>
+<tr><th scope="row">酉</th><td>白露</td><td>秋分</td></tr>
+<tr><th scope="row">戌</th><td>寒露</td><td>霜降</td></tr>
+<tr><th scope="row">亥</th><td>立冬</td><td>小雪</td></tr>
+<tr><th scope="row">子</th><td>大雪</td><td>冬至</td></tr>
+<tr><th scope="row">丑</th><td>小寒</td><td>大寒</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">柱</th><th scope="col">入门查法</th><th scope="col">接近边界时</th></tr></thead><tbody>
+<tr><th scope="row">年柱</th><td>从已知干支年循六十甲子。本文介绍常见子平口径，以立春交节换年。</td><td>对齐当地日期、交节时刻和所用时区。历书纪年还可能采用正月初一口径。</td></tr>
+<tr><th scope="row">月柱</th><td>先由交节定月支，再按年干查寅月起干，逐月顺推。</td><td>核对交的是十二节中的哪一个。</td></tr>
+<tr><th scope="row">日柱</th><td>从注明日期和口径的历表查日干支，也可从已知日干支逐日顺数。</td><td>午夜和子初换日是不同口径，尤其要核对 23 点附近。</td></tr>
+<tr><th scope="row">时柱</th><td>先定时支，再用日干查子时起干，之后逐支顺推。</td><td>核对时区、时辰边界及所用排法。用标准时或另作太阳时换算，是读盘前应写清的口径。</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">年干</th><th scope="col">寅月起柱</th><th scope="col">日干</th><th scope="col">子时起柱</th></tr></thead><tbody>
+<tr><th scope="row">甲、己</th><td>丙寅</td><td>甲、己</td><td>甲子</td></tr>
+<tr><th scope="row">乙、庚</th><td>戊寅</td><td>乙、庚</td><td>丙子</td></tr>
+<tr><th scope="row">丙、辛</th><td>庚寅</td><td>丙、辛</td><td>戊子</td></tr>
+<tr><th scope="row">丁、壬</th><td>壬寅</td><td>丁、壬</td><td>庚子</td></tr>
+<tr><th scope="row">戊、癸</th><td>甲寅</td><td>戊、癸</td><td>壬子</td></tr>
+</tbody></table></div>
+<p>例如只练排<strong>月柱</strong>。甲年寅月起丙寅，卯月干支各向前一步，得丁卯。日时同理。按常见两小时划分，子时约 23–01 时，其后丑 01–03、寅 03–05、卯 05–07，依次到亥 21–23。常见词「五虎遁」指按年干起寅月，「五鼠遁」指按日干起子时。<a href="https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm">香港天文台·干支与年月日时</a> · <a href="https://zh.wikisource.org/zh-hant/三命通會/卷二">《三命通会》卷二·论遁月时</a></p>
+<p class="source-note">课程来源备注 · 第二节第 3、8 页涉及干支阴阳与日、时的两个日期对照。本资料仅展开必要规则。</p>
+</section></section>
+<section class="chapter" aria-labelledby="四时月令与五行状态"><h2 id="四时月令与五行状态">四时月令与五行状态</h2>
+<section class="entry" aria-labelledby="四时与月令"><h3 id="四时与月令">四时与月令 <a class="permalink" href="#四时与月令" aria-label="链接到四时与月令">§</a></h3>
+<p>四时就是春、夏、秋、冬。子平入门里，「月令」通常指月支，或由月支代表的季节背景。进一步读典籍时，有的作者用「司令」或「秉令」谈月内某气主事。读到这个词，先确定作者在谈整个月支，还是特定的月内分段法。月令可以从<a href="#节气与年月日时">节气与年月日时</a>查出。</p>
+<ul>
+<li><strong>当令</strong>常形容某行在该季主气中居主位，例如春木。</li>
+<li><strong>得令</strong>多从被讨论对象出发，指得到季节条件支持。春天木气当令，讨论甲木时可说甲木得令。该词在不同讲法中也有宽严之别。</li>
+<li><strong>得势</strong>常用来谈局中同类、生助或结构所给的条件。它和得时分别问盘内与时令。<strong>得地</strong>常看地支有没有根或支撑。</li>
+</ul>
+</section>
+<section class="entry" aria-labelledby="旺相休囚死"><h3 id="旺相休囚死">旺相休囚死 <a class="permalink" href="#旺相休囚死" aria-label="链接到旺相休囚死">§</a></h3>
+<p>《五行大义》作「休王」，其中「王」在这里可以按旺盛理解。这张表讲<strong>一季之中五行的相对位置</strong>。以春为例，先取春木为旺。木所生的火为相，生木的水为休，木所克的土为死，克木的金为囚。五行轮换后按同一张表读。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">时令</th><th scope="col">旺</th><th scope="col">相</th><th scope="col">休</th><th scope="col">囚</th><th scope="col">死</th></tr></thead><tbody>
+<tr><th scope="row">春</th><td>木</td><td>火</td><td>水</td><td>金</td><td>土</td></tr>
+<tr><th scope="row">夏</th><td>火</td><td>土</td><td>木</td><td>水</td><td>金</td></tr>
+<tr><th scope="row">季夏土旺的设法</th><td>土</td><td>金</td><td>火</td><td>木</td><td>水</td></tr>
+<tr><th scope="row">秋</th><td>金</td><td>水</td><td>土</td><td>火</td><td>木</td></tr>
+<tr><th scope="row">冬</th><td>水</td><td>木</td><td>金</td><td>土</td><td>火</td></tr>
+</tbody></table></div>
+<p>「季夏土旺」是古书所列一种定位。同书也谈土分旺四季的方案。表中的「死」是分类标签。拿丙火在寅来说，按春季的五行表，火为相。按后面的十干十二长生表，丙在寅是长生。两种分类各有一个输入和一个输出。<a href="https://www.shidianguji.com/book/CADAL01025957/chapter/1l3dfs54eqsdl">《五行大义》卷二·论四时休王</a></p>
+</section>
+<section class="entry" aria-labelledby="十二长生"><h3 id="十二长生">十二长生 <a class="permalink" href="#十二长生" aria-label="链接到十二长生">§</a></h3>
+<p>「十二长生」可指整套阶段，「长生」也指其中的第一档。本文十干表采用后世常见的子平口径，先为每干规定长生支，再沿地支环排序。阳干顺行，阴干逆行，戊、己分别采用与丙、丁同组的口径。 <a href="https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=15">《子平真诠》影印·论阴阳生死</a> · <a href="https://www.shidianguji.com/book/SK1610/chapter/1kf5v6ol1tqg5">《三命通会·论五行旺相休囚死并寄生十二宫》</a></p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">阶段</th><th scope="col">字面取象</th><th scope="col">丙火顺行到的支</th></tr></thead><tbody>
+<tr><th scope="row">长生</th><td>初生、生机萌发</td><td>寅</td></tr>
+<tr><th scope="row">沐浴</th><td>初生后洗浴</td><td>卯</td></tr>
+<tr><th scope="row">冠带</th><td>冠衣具备，渐长</td><td>辰</td></tr>
+<tr><th scope="row">临官</th><td>成年任事</td><td>巳</td></tr>
+<tr><th scope="row">帝旺</th><td>盛极</td><td>午</td></tr>
+<tr><th scope="row">衰</th><td>由盛转退</td><td>未</td></tr>
+<tr><th scope="row">病</th><td>渐弱</td><td>申</td></tr>
+<tr><th scope="row">死</th><td>原有生机终止</td><td>酉</td></tr>
+<tr><th scope="row">墓</th><td>收藏</td><td>戌</td></tr>
+<tr><th scope="row">绝</th><td>旧气告绝</td><td>亥</td></tr>
+<tr><th scope="row">胎</th><td>新阶段孕育</td><td>子</td></tr>
+<tr><th scope="row">养</th><td>滋养待生</td><td>丑</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">天干</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th><th scope="col">丁</th><th scope="col">戊</th><th scope="col">己</th><th scope="col">庚</th><th scope="col">辛</th><th scope="col">壬</th><th scope="col">癸</th></tr></thead><tbody>
+<tr><th scope="row">长生支</th><td>亥</td><td>午</td><td>寅</td><td>酉</td><td>寅</td><td>酉</td><td>巳</td><td>子</td><td>申</td><td>卯</td></tr>
+<tr><th scope="row">排行</th><td>顺</td><td>逆</td><td>顺</td><td>逆</td><td>顺</td><td>逆</td><td>顺</td><td>逆</td><td>顺</td><td>逆</td></tr>
+</tbody></table></div>
+<p>例如丁从酉开始逆行，向前数地支得到申、未、午，依次给沐浴、冠带、临官。这是如何使用起点表。起点本身需要再看传统依据。</p>
+</section>
+<section class="entry" aria-labelledby="丙火为什么长生于寅"><h3 id="丙火为什么长生于寅">丙火为什么长生于寅 <a class="permalink" href="#丙火为什么长生于寅" aria-label="链接到丙火为什么长生于寅">§</a></h3>
+<p><strong>原文的对象。</strong> 《淮南子·天文训》写「火生於寅，壯於午，死於戌」。火在这里是五行之火。该段用生、壮、死三个位置来组织一年中的火。后来的十二阶段名称更细，例如丙火常用表里，酉叫死、戌叫墓。阅读时应保留两种用词。 <a href="https://zh.wikisource.org/zh/淮南子/天文訓">《淮南子·天文训》</a></p>
+<p><strong>传统解释。</strong> 《五行大义》卷二进一步列出火的十二阶段，仍以寅为生、午为王、戌为葬。同段把木的临官也放在寅，并说明以父母临官取其「盛壮能生养义」。这里的父母指相生关系中的来源。以木生火为前提，把木临官的寅看作火初生的位置，就能理解书里怎样把两套对应接起来。后世阳火丙沿用寅这个起点。 <a href="https://www.shidianguji.com/book/CADAL01025957/chapter/1l3dfs54eqsdl">《五行大义》卷二·论生死所</a></p>
+<p><strong>规则的边界。</strong> 春初逐渐转暖可辅助理解「萌发」的意象。它无法从温度中选出寅而排除卯，也无法给出丁火为何逆行。土的起点尤其能看出版本差异。《淮南子》写土生于午，《五行大义》列出数种土的定位，本文常用十干表则将戊安排在寅。若只问「为什么是寅」，可以沿传统文本追溯这条约定，物候和气温需在地理与天文语境下另行讨论。</p>
+<p>继续查阅：<a href="#四时与月令">四时与月令</a>、<a href="#十二长生">十二长生</a>、<a href="#藏干和十二长生的关系">藏干和十二长生的关系</a>。</p>
+</section></section>
+<section class="chapter" aria-labelledby="藏干与四柱术语"><h2 id="藏干与四柱术语">藏干与四柱术语</h2>
+<section class="entry" aria-labelledby="藏干与人元"><h3 id="藏干与人元">藏干与人元 <a class="permalink" href="#藏干与人元" aria-label="链接到藏干与人元">§</a></h3>
+<p>「藏干」给每个地支附上一组天干。寅主要属木，常用藏干表另记甲木、丙火、戊土。这样就可以在传统体系中用更细的分类表示同一个支。比如辰、戌都属土，常用表各有戊土，但辰还列乙、癸，戌还列辛、丁。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">支</th><th scope="col">本气</th><th scope="col">其余常用藏干</th><th scope="col">常见细分说明</th></tr></thead><tbody>
+<tr><th scope="row">子</th><td>癸</td><td>—</td><td>单一常用藏干</td></tr>
+<tr><th scope="row">丑</th><td>己</td><td>辛、癸</td><td>常以辛为中、癸为余</td></tr>
+<tr><th scope="row">寅</th><td>甲</td><td>丙、戊</td><td>常以丙为中、戊为余</td></tr>
+<tr><th scope="row">卯</th><td>乙</td><td>—</td><td>单一常用藏干</td></tr>
+<tr><th scope="row">辰</th><td>戊</td><td>癸、乙</td><td>常以癸为中、乙为余</td></tr>
+<tr><th scope="row">巳</th><td>丙</td><td>庚、戊</td><td>常以庚为中、戊为余</td></tr>
+<tr><th scope="row">午</th><td>丁</td><td>己</td><td>常用表另藏己，归类称法有别</td></tr>
+<tr><th scope="row">未</th><td>己</td><td>乙、丁</td><td>常以乙为中、丁为余</td></tr>
+<tr><th scope="row">申</th><td>庚</td><td>壬、戊</td><td>常以壬为中、戊为余</td></tr>
+<tr><th scope="row">酉</th><td>辛</td><td>—</td><td>单一常用藏干</td></tr>
+<tr><th scope="row">戌</th><td>戊</td><td>丁、辛</td><td>常以丁为中、辛为余</td></tr>
+<tr><th scope="row">亥</th><td>壬</td><td>甲</td><td>常用表另藏甲，归类称法有别</td></tr>
+</tbody></table></div>
+<p>本气是该支主要对应的藏干。中气通常指次要的那一项，余气有时强调前一时段余意，有时是排序用语。各表的次序、命名和司令分段可能不同，上表是一种方便查阅的常用整理口径，三类标签和日数之间没有一组通用的换算关系。</p>
+<p>《三命通会·论人元司事》称十干为天元，十二支为地元，支中所藏为人元。它列出月内司事的几套讲法。可拿卯月对照：常用藏干表写卯藏乙，书中一套司事表还列甲用事若干日。这两张表分别在回答「这一支的常用藏干是什么」和「这一月不同阶段按哪些气主事」。书中也记录对固定日数的质疑。<a href="https://www.shidianguji.com/book/SK1610/chapter/1kf5v6o9by5o3">《三命通会·论人元司事》</a></p>
+</section>
+<section class="entry" aria-labelledby="藏干和十二长生的关系"><h3 id="藏干和十二长生的关系">藏干和十二长生的关系 <a class="permalink" href="#藏干和十二长生的关系" aria-label="链接到藏干和十二长生的关系">§</a></h3>
+<p>寅定本气甲，和寅在春木方的归属相符。火生于寅可帮助理解寅里为什么有丙这一项。戊的说明还牵涉土气分野与不同的土寄生安排。季节连续变化是易懂的取象，古籍记载则提供了具体的传统构造。</p>
+<p><strong>检验能否机械推导。</strong> 选用前面的十干十二长生表，辛在子是长生。再查常用藏干表，子只列癸。于是「某干在某支长生，所以该支藏此干」这个一般规则就被反例推翻。另一个检查是午。按十二长生表，丙在午帝旺，但午的常用藏干是丁、己。两个表可以互相说明部分安排，查阅时仍各用各的规则。</p>
+</section>
+<section class="entry" aria-labelledby="透干与通根"><h3 id="透干与通根">透干与通根 <a class="permalink" href="#透干与通根" aria-label="链接到透干与通根">§</a></h3>
+<p><strong>透干</strong>从地支向上找。同一个藏干也在四柱天干中出现，就可以说这个藏干透出。比如已知有寅，天干另见甲，寅的甲透出。讨论月令取格时，往往特指从月支的藏干去看透出情况。</p>
+<p><strong>通根</strong>从天干向地支找。先查地支藏干里有没有自身这类五行的依据。例如从壬看亥，亥藏壬，是清楚的同干之根。从壬看子，子藏癸。同五行而阴阳不同，较宽的用法也视为水有根，较严格的论法会继续区分根的类型和轻重。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">概念</th><th scope="col">用壬水做最小示例</th><th scope="col">区别</th></tr></thead><tbody>
+<tr><th scope="row">根</th><td>亥藏壬，或宽口径下看子藏癸</td><td>看地支里同类的依据</td></tr>
+<tr><th scope="row">源</th><td>庚辛金生壬</td><td>看哪一行供给生助</td></tr>
+<tr><th scope="row">助</th><td>天干另见壬或癸</td><td>看同类的帮扶</td></tr>
+<tr><th scope="row">透</th><td>亥藏壬，天干又见壬</td><td>从藏干找同字是否出现</td></tr>
+</tbody></table></div>
+<p>课件以午月壬水对照两组时柱。这里只保留需要的词条层区别：辛、庚都是金，属于生水来源一类。亥藏壬，可用来理解「根」为何要另查地支。申藏庚、壬，同一支可同时出现源与根所关心的内容。酉的本气辛，为金。</p>
+<p class="source-note">课程来源备注 · 第一节第 4–6 页用到藏干、透印与根。第三节第 3、8 张用到壬水的源、根、助。</p>
+</section>
+<section class="entry" aria-labelledby="十神"><h3 id="十神">十神 <a class="permalink" href="#十神" aria-label="链接到十神">§</a></h3>
+<p>十神是以<strong>日主</strong>为参照给另一个干起的关系名。第一步判生克方向，第二步判两干阴阳同异。一般先用天干练习，弄懂后再把同一规则用于藏干。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">另一个干和日主的关系</th><th scope="col">阴阳相同</th><th scope="col">阴阳相异</th><th scope="col">传统解释常用语</th></tr></thead><tbody>
+<tr><th scope="row">同五行</th><td>比肩</td><td>劫财</td><td>同类、帮扶，也视情境讨论竞争</td></tr>
+<tr><th scope="row">日主生它</th><td>食神</td><td>伤官</td><td>泄、表达、产出</td></tr>
+<tr><th scope="row">日主克它</th><td>偏财</td><td>正财</td><td>财、资源或所掌管者</td></tr>
+<tr><th scope="row">它克日主</th><td>七杀或偏官</td><td>正官</td><td>约束、制度或压力</td></tr>
+<tr><th scope="row">它生日主</th><td>偏印</td><td>正印</td><td>生助、学习或庇护</td></tr>
+</tbody></table></div>
+<p>最小推导：甲阳木克戊阳土，同阴阳，甲对戊叫七杀。用己阴土替换戊，仍是甲木克土，阴阳改变，甲对己叫正官。再看丙火。丙阳火生戊阳土，是偏印。丙阳火生己阴土，是正印。壬和壬是比肩，壬看癸为劫财。壬看庚为偏印，看辛为正印，都是金生水，再分同异。</p>
+<p>「性情」属于传统取象。表中每类列的是解释时常用的方向。一个符号可以按情境产生不同作用，诸如「正」「偏」「杀」的名字也需要在术语语境里读。两条关系可同时存在，例如下面两种术语都从「甲克戊」起步：</p>
+<ul>
+<li><strong>食神制杀</strong>。戊阳土生庚阳金，庚是戊的食神。庚金又克甲木，所以说食神制甲这个七杀。</li>
+<li><strong>印星化杀</strong>。甲木生丙火，丙火生戊土。丙是戊的偏印，箭头由甲经丙走到戊。这就是该说法里印星所处的位置。</li>
+</ul>
+<p class="source-note">课程来源备注 · 第二节第 8 页比较戊日和己日。第三节第 3、5 张讲比劫、印星与制化。</p>
+</section>
+<section class="entry" aria-labelledby="宫位与六亲"><h3 id="宫位与六亲">宫位与六亲 <a class="permalink" href="#宫位与六亲" aria-label="链接到宫位与六亲">§</a></h3>
+<p>宫位在这里指字所占的位置。相同的子支可出现在年柱或日柱，符号相同，位置不同。传统教材常以年柱联系长辈或家族背景，以月柱联系父母同辈或成长环境，以日支联系配偶宫，以时柱联系后辈。宫位说法会随体系与议题变化。</p>
+<p>「六亲」是古代亲属关系分类用语。资料中也可能从十神取亲属象，例如常见教材以印联系母亲、财联系父亲或配偶，并按口径加条件。看到一个六亲术语，先区分是在说某柱的位置，还是由日主推得的十神关系，避免把一种称法当作统一的亲属表。课件的宾主法属于位置与关系的特定读法。</p>
+</section></section>
+<section class="chapter" aria-labelledby="干支作用与进阶查阅"><h2 id="干支作用与进阶查阅">干支作用与进阶查阅</h2>
+<section class="entry" aria-labelledby="干支作用"><h3 id="干支作用">干支作用 <a class="permalink" href="#干支作用" aria-label="链接到干支作用">§</a></h3>
+<p>天干五合和地支六合可从配对表识别。「合」是配对或聚合的传统名称。「合化」是后续判断，常需要再看月令、相应五行是否有支持，以及冲破或争合等局内条件。各家对什么算足够的条件并不一致。下表提供入门查对和三合、三会的分类。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">名称</th><th scope="col">常用组合</th></tr></thead><tbody>
+<tr><th scope="row">天干五合</th><td>甲己合土、乙庚合金、丙辛合水、丁壬合木、戊癸合火。后缀五行是传统所配的化向。</td></tr>
+<tr><th scope="row">地支六合</th><td>子丑、寅亥、卯戌、辰酉、巳申、午未。</td></tr>
+<tr><th scope="row">地支三合</th><td>申子辰水、亥卯未木、寅午戌火、巳酉丑金。可用相关行的生、旺、墓理解三点。</td></tr>
+<tr><th scope="row">地支三会</th><td>寅卯辰会东方木、巳午未会南方火、申酉戌会西方金、亥子丑会北方水。可按同一季的相邻三支理解。</td></tr>
+<tr><th scope="row">六冲</th><td>子午、丑未、寅申、卯酉、辰戌、巳亥。</td></tr>
+<tr><th scope="row">常见刑法表</th><td>子卯；寅巳申；丑戌未；辰、午、酉、亥各有自刑说。三支齐全还是两支即论，各家另有条件。</td></tr>
+<tr><th scope="row">六害</th><td>子未、丑午、寅巳、卯辰、申亥、酉戌。</td></tr>
+<tr><th scope="row">常见六破表</th><td>子酉、丑辰、寅亥、卯午、巳申、未戌。取用及重要程度因体系而异。</td></tr>
+</tbody></table></div>
+<p>例如寅亥可见于六合，也可见于常用六破表。学到「作用次序」时，第一步先认出是什么规则给了这两个名称。第二步才查正在读的体系如何处理同时出现的关系。跨体系资料中一般无法用一条固定优先级覆盖所有情形。<a href="https://www.shidianguji.com/book/SK1610/chapter/1kf5v6ol1yasl">《三命通会·论支元六合》</a> · <a href="https://www.shidianguji.com/book/SK0144/chapter/1l9rkfukaul33">《周易函书约存·总义》</a></p>
+</section>
+<section class="entry" aria-labelledby="大运与限运"><h3 id="大运与限运">大运与限运 <a class="permalink" href="#大运与限运" aria-label="链接到大运与限运">§</a></h3>
+<p>「大运」在传统术语中是一组依次推进的干支，每一步通常按约十年理解。<strong>顺逆</strong>决定从月柱向后还是向前数。<strong>起运</strong>决定传统算法把第一步放在多大年龄。这两个计算要分开记录。</p>
+<p>《三命通会·论大运》载常见旧法，阳年男、阴年女顺，阴年男、阳年女逆，阴阳来自该法所用的年干。常见入门排法顺取出生后的下一交节、逆取出生前的上一交节，按三日折一年。这里只演示折算：若同一口径下时间差为六整天，六除以三约为两年。精确到月日时，必须写清用的是哪类交节、时差和折算口径。<a href="https://zh.wikisource.org/zh-hant/三命通會/卷二#論大運">《三命通会》卷二·论大运</a></p>
+<p>「限运」或「柱限」常指以柱位等符号划分人生阶段的传统方案。它与大运何时起、每步是哪一组干支是分属两种问题。不同资料的年龄分段有差异，引用时需带上来源。</p>
+</section>
+<section class="entry" aria-labelledby="纳音禄马与神煞"><h3 id="纳音禄马与神煞">纳音禄马与神煞 <a class="permalink" href="#纳音禄马与神煞" aria-label="链接到纳音禄马与神煞">§</a></h3>
+<p><strong>纳音</strong>给六十干支另配名称。甲子、乙丑的常用纳音是海中金。甲作为天干仍属木，子作为地支仍属水。三个分类分别以甲、子、甲子整组为查表对象。<a href="https://www.shidianguji.com/book/SK1610/chapter/1kf5v6hfww8qa">《三命通会·论支干源流》</a></p>
+<p><strong>干禄</strong>从天干查对应地支。常用表是甲寅、乙卯、丙戊巳、丁己午、庚申、辛酉、壬亥、癸子。先标明从年干还是日干查。第一节课件的古法禄命演示由年干甲取寅。</p>
+<p><strong>驿马</strong>常从年支或日支所属的三合组查，各体系取哪个支为起点会有区别。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">起点所在组</th><th scope="col">查到的马</th></tr></thead><tbody>
+<tr><th scope="row">申、子、辰</th><td>寅</td></tr>
+<tr><th scope="row">寅、午、戌</th><td>申</td></tr>
+<tr><th scope="row">巳、酉、丑</th><td>亥</td></tr>
+<tr><th scope="row">亥、卯、未</th><td>巳</td></tr>
+</tbody></table></div>
+<p><strong>神煞</strong>是传统规则中按指定条件查出的附加标签。「贵人」可能指天乙贵人等特定名目，须连名目一起找查法。例如《三命通会·论天乙贵人》谈到甲与丑、未的对应，查用时还要看所读资料用哪一个柱干起查。 <a href="https://www.shidianguji.com/book/SK1610/chapter/1kf5v6v49r605">《三命通会·论天乙贵人》</a>常见神煞还有天德、月德等，起点与表各异。入门可先用三列记录每条规则：从何字起查、匹配何字、据何书。例如查月德先确认月份和该资料采用的月德表。<a href="https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6v49rvad">《三命通会·论天月德》</a></p>
+<p class="source-note">课程来源备注 · 第一节第 3 页以年命、干禄、驿马入手。本资料保留查法与术语层面的内容。</p>
+</section></section>
+<section class="chapter" aria-labelledby="查阅与来源"><h2 id="查阅与来源">查阅与来源</h2>
+<section class="entry" aria-labelledby="常见相近术语"><h3 id="常见相近术语">常见相近术语 <a class="permalink" href="#常见相近术语" aria-label="链接到常见相近术语">§</a></h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="可横向滚动的表格"><table><thead><tr><th scope="col">你想弄清的事</th><th scope="col">可去哪里查</th></tr></thead><tbody>
+<tr><th scope="row">这是哪个字、属阴还是阳？</th><td><a href="#天干地支">天干地支</a></td></tr>
+<tr><th scope="row">一个时间属于哪个月支？</th><td><a href="#节气与年月日时">节气与年月日时</a></td></tr>
+<tr><th scope="row">春天哪一行主事？</th><td><a href="#四时与月令">四时与月令</a>和<a href="#旺相休囚死">旺相休囚死</a></td></tr>
+<tr><th scope="row">丙在寅是什么阶段？寅又藏什么？</th><td><a href="#十二长生">十二长生</a>和<a href="#藏干与人元">藏干与人元</a></td></tr>
+<tr><th scope="row">这组关系从地支看还是从天干看？</th><td><a href="#透干与通根">透干与通根</a></td></tr>
+<tr><th scope="row">甲对戊与甲对己为什么叫法不同？</th><td><a href="#十神">十神</a></td></tr>
+<tr><th scope="row">合、三合、三会该怎么认？</th><td><a href="#干支作用">干支作用</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="entry" aria-labelledby="来源说明"><h3 id="来源说明">来源说明 <a class="permalink" href="#来源说明" aria-label="链接到来源说明">§</a></h3>
+<p>原始课件为第一节 PDF、第二节同目录 PDF、第三节 PPTX，分别 8 页或 8 张。第二节与所列 PPTX 的版本一致性尚未核实。前三节的生克、流派、阴阳体性与课堂术语已纳入对应主题。其余基础主题按资料库需要独立组织，后续课程的具体传法留待见到材料后对照。</p>
+<ul>
+<li>经文与早期五行材料：<a href="https://ctext.org/shang-shu/great-plan/zhs">《尚书·洪范》</a>、<a href="https://zh.wikisource.org/zh/淮南子/天文訓">《淮南子·天文训》</a>、<a href="https://www.shidianguji.com/book/CADAL01025957/chapter/1l3dfs54eqsdl">萧吉《五行大义》卷二</a>。</li>
+<li>命理文献：<a href="https://zh.wikisource.org/zh-hant/三命通會/卷二">《三命通会》卷二</a>、<a href="https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=27">《子平真诠》影印</a>。课件提到的传承和版本仅在能核对时作相应归属。</li>
+<li>天文历法：<a href="https://www.hko.gov.hk/sc/gts/time/24solarterms.htm">香港天文台·二十四节气</a>、<a href="https://www.hko.gov.hk/sc/gts/time/stemsandbranches.htm">香港天文台·天干和地支</a>。</li>
+</ul>
+</section>
+</section>
+<footer><a href="#top">回到开头</a></footer>
+</main>
+</div>
+<script>
+(() => {
+  const form = document.getElementById('search-form');
+  const field = document.getElementById('query');
+  const results = document.getElementById('results');
+  const status = document.getElementById('status');
+  const contents = document.getElementById('contents');
+  const mobile = window.matchMedia('(max-width:760px)');
+  if (mobile.matches) contents.open = false;
+  const clean = value => value.normalize('NFKC').toLowerCase();
+  const aliases = {
+    '藏干与人元':'地支藏干 人元 本气中气余气 支藏',
+    '四时与月令':'月令 当令 得令 得时 秉令 得势',
+    '节气与年月日时':'历法 交节 黄历 五虎遁 五鼠遁 排盘 时辰',
+    '丙火为什么长生于寅':'丙火长生 丙火长生于寅 丙火长生在寅',
+    '十神':'十种性情 十神性情 七杀 七煞 偏官 正官 食神制杀 杀印相生',
+    '干支作用':'干支关系 合冲刑害破 地支刑冲合害 天干五合 合化条件',
+    '纳音禄马与神煞':'干禄 驿马 天乙贵人',
+    '透干与通根':'通根透干 根气 水根 水源',
+    '制化与作用过度':'反生反克 反生 泄气太过 四土燥湿'
+  };
+  const entries = Array.from(document.querySelectorAll('.entry'), section => {
+    const id = section.getAttribute('aria-labelledby');
+    const body = clean(section.textContent);
+    return {id, body, title:clean(id), alias:clean(aliases[id] || '')};
+  });
+  function search() {
+    const q = clean(field.value.trim());
+    results.replaceChildren();
+    results.hidden = !q;
+    if (!q) {status.textContent = ''; return;}
+    const words = q.split(/\s+/);
+    const hits = entries.map(entry => {
+      const combined = entry.title + ' ' + entry.alias + ' ' + entry.body;
+      if (!words.every(word => combined.includes(word))) return null;
+      const score = (entry.title.includes(q) ? 100 : 0) +
+        words.reduce((sum,word) => sum + (entry.title.includes(word) ? 20 :
+          entry.alias.includes(word) ? 7 : 1),0);
+      return {id:entry.id, score};
+    }).filter(Boolean).sort((a,b) => b.score-a.score);
+    status.textContent = hits.length ? '找到 ' + hits.length + ' 个词条' : '未找到词条。试试更短的关键词。';
+    for (const hit of hits) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(hit.id);
+      link.textContent = hit.id;
+      item.append(link);
+      results.append(item);
+    }
+  }
+  field.addEventListener('input', search);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    results.querySelector('a')?.click();
+  });
+  function updateActiveLocation() {
+    let id = '';
+    try {id = decodeURIComponent(location.hash.slice(1));} catch {}
+    document.querySelectorAll('nav a').forEach(link => {
+      if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('hashchange',updateActiveLocation);
+  updateActiveLocation();
+})();
+</script>
+</body>
+</html>
